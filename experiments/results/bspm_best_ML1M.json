@@ -1,0 +1,214 @@
+{
+ "data": "ML1M",
+ "best": {
+  "solver": "euler",
+  "K_s": 1,
+  "T_s": 1.0,
+  "beta": 0.0,
+  "final_sharpening": true,
+  "t_point": false
+ },
+ "validation_users": 6000,
+ "table": [
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 0.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.13366666666666666,
+   "NDCG@20": 0.05385302988688151
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 1.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.144,
+   "NDCG@20": 0.058937154134114586
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 1.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.04783333333333333,
+   "NDCG@20": 0.019215490341186522
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 2.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.017333333333333333,
+   "NDCG@20": 0.007184696356455485
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 2.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.008,
+   "NDCG@20": 0.0032402191162109375
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 3.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0033333333333333335,
+   "NDCG@20": 0.0013217991987864177
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 3.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0021666666666666666,
+   "NDCG@20": 0.0009345074892044067
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 4.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0013333333333333333,
+   "NDCG@20": 0.0005866500735282898
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 5.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0008333333333333334,
+   "NDCG@20": 0.00035240379969278974
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 6.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.00016666666666666666,
+   "NDCG@20": 0.00010515496134757995
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 0.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.12766666666666668,
+   "NDCG@20": 0.051604173024495444
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 1.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.13866666666666666,
+   "NDCG@20": 0.05618078867594401
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 1.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.143,
+   "NDCG@20": 0.05804490025838216
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 2.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.13933333333333334,
+   "NDCG@20": 0.05647799555460612
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 2.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.11933333333333333,
+   "NDCG@20": 0.04854005304972331
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 3.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.092,
+   "NDCG@20": 0.037574778238932294
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 3.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.08183333333333333,
+   "NDCG@20": 0.0329290943145752
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 4.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.07833333333333334,
+   "NDCG@20": 0.03127191289265951
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 5.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0745,
+   "NDCG@20": 0.029696929931640626
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 6.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.07366666666666667,
+   "NDCG@20": 0.02931656583150228
+  }
+ ]
+}

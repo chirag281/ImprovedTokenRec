@@ -1,0 +1,14 @@
+lgn teacher on LastFM: mean probability mass held by the teacher top-k items
+  tau    top10  top50  top200
+  0.05   1.000  1.000  1.000
+  0.1    0.996  1.000  1.000
+  0.15   0.977  0.999  1.000
+  0.2    0.930  0.990  0.999
+  0.3    0.757  0.919  0.980
+  0.4    0.547  0.773  0.911
+  0.5    0.370  0.603  0.798
+  0.7    0.167  0.345  0.564
+  1.0    0.065  0.170  0.350
+  1.5    0.026  0.083  0.210
+  2.0    0.015  0.055  0.156
+chosen tau = 0.5 (top-50 mass 0.603) -> ~/tokenrec_project/TokenRec/src/teacher/lgn-LastFM.pt

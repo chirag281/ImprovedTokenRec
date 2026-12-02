@@ -1,0 +1,14 @@
+LastFM: users=1090 items=3646 | train.txt != test.txt minus last item: 0 users | users whose paper-protocol target is not their last item: 264
+[valid] gfcf: 20 configs tried, best {'k': 64, 'alpha': 0.0} -> HR@10=0.0908  HR@20=0.1486  NDCG@10=0.0464  NDCG@20=0.0610
+[valid] bspm: 816 configs tried, best {'solver': 'rk4', 'K_s': 1, 'T_s': 1.0, 'beta': 0.0, 'k': 64, 'final_sharpening': True, 't_point': False} -> HR@10=0.0927  HR@20=0.1468  NDCG@10=0.0486  NDCG@20=0.0623
+tuning took 280s
+  mf = torch.load(f'{ROOT}/src/mf/mf-{DATA}-64.pth.tar', map_location='cpu')
+  lgn = torch.load(f'{ROOT}/src/lgn/lgn-{DATA}-64.pth.tar', map_location='cpu')
+
+LastFM test results (paper protocol | clean protocol)
+mf_shipped                         HR@10=0.0624  HR@20=0.1156  NDCG@10=0.0274  NDCG@20=0.0408  |  HR@10=0.0248  HR@20=0.0495  NDCG@10=0.0113  NDCG@20=0.0175
+lgn_shipped_ego (TokenRec input)   HR@10=0.0890  HR@20=0.1413  NDCG@10=0.0466  NDCG@20=0.0595  |  HR@10=0.0385  HR@20=0.0688  NDCG@10=0.0191  NDCG@20=0.0265
+lgn_propagated_3layers             HR@10=0.1468  HR@20=0.2193  NDCG@10=0.0707  NDCG@20=0.0888  |  HR@10=0.1009  HR@20=0.1486  NDCG@10=0.0532  NDCG@20=0.0651
+gfcf_tuned                         HR@10=0.1450  HR@20=0.2294  NDCG@10=0.0827  NDCG@20=0.1038  |  HR@10=0.0872  HR@20=0.1431  NDCG@10=0.0522  NDCG@20=0.0663
+bspm_tuned                         HR@10=0.1569  HR@20=0.2312  NDCG@10=0.0888  NDCG@20=0.1073  |  HR@10=0.0963  HR@20=0.1422  NDCG@10=0.0567  NDCG@20=0.0682
+saved ~/tokenrec_project/experiments/results/step1_LastFM.json  total 282s

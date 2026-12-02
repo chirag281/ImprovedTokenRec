@@ -1,0 +1,1 @@
+clothing_kd_bspm_s2026 --dataset Clothing --n_token 512 --cf_model lgnprop --loss softmax --tau 0.1 --mask_known --kd_teacher ../src/teacher/bspm-Clothing.pt --kd_weight 1.0 --fast --valid_mode holdout --valid_every 10 --save_last --eval_clean --epochs 100 --batch 128 --grad_ckpt --gpu_mem_gib 6 --seed 2026 --run_name _kd_bspm_s2026

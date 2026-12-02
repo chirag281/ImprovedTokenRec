@@ -1,0 +1,15 @@
+BSPM setting for LastFM: {'solver': 'rk4', 'K_s': 1, 'T_s': 1.0, 'beta': 0.0, 'final_sharpening': True, 't_point': False}
+bspm teacher on LastFM: mean probability mass held by the teacher top-k items
+  tau    top10  top50  top200
+  0.05   1.000  1.000  1.000
+  0.1    1.000  1.000  1.000
+  0.15   1.000  1.000  1.000
+  0.2    0.999  1.000  1.000
+  0.3    0.995  1.000  1.000
+  0.4    0.982  0.997  1.000
+  0.5    0.958  0.990  0.997
+  0.7    0.871  0.946  0.975
+  1.0    0.667  0.784  0.857
+  1.5    0.338  0.446  0.555
+  2.0    0.156  0.235  0.341
+chosen tau = 1.5 (top-50 mass 0.446) -> ~/tokenrec_project/TokenRec/src/teacher/bspm-LastFM.pt

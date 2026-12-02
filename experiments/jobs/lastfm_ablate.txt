@@ -1,0 +1,2 @@
+lastfm_vectors_only --dataset LastFM --cf_model lgnprop --fast --valid_mode holdout --valid_every 10 --save_last --eval_clean --epochs 100 --batch 128 --grad_ckpt --gpu_mem_gib 6 --run_name _vectors_only
+lastfm_loss_only --dataset LastFM --loss softmax --tau 0.1 --fast --valid_mode holdout --valid_every 10 --save_last --eval_clean --epochs 100 --batch 128 --grad_ckpt --gpu_mem_gib 6 --run_name _loss_only

@@ -1,0 +1,14 @@
+# Python 3.9. These are the versions used for every training run.
+# If pip installs a CPU-only PyTorch, first install the build for your CUDA version from pytorch.org.
+torch==2.5.1
+transformers==4.28.0
+tokenizers==0.13.3
+sentencepiece==0.2.2
+safetensors==0.7.0
+numpy==1.26.4
+pandas==2.0.3
+tqdm==4.67.1
+kmeans-pytorch==0.3
+
+# To evaluate the authors' released models, use a second environment with these three changed:
+#   transformers==4.35.0 tokenizers==0.14.1 protobuf==3.20.3

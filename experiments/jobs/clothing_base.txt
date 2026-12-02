@@ -1,0 +1,1 @@
+clothing_baseline --dataset Clothing --n_token 512 --fast --valid_mode holdout --valid_every 10 --save_last --eval_clean --epochs 100 --batch 128 --grad_ckpt --gpu_mem_gib 6 --run_name _baseline

@@ -1,0 +1,214 @@
+{
+ "data": "Beauty",
+ "best": {
+  "solver": "rk4",
+  "K_s": 1,
+  "T_s": 3.0,
+  "beta": 0.0,
+  "final_sharpening": true,
+  "t_point": false
+ },
+ "validation_users": 6000,
+ "table": [
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 0.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0955,
+   "NDCG@20": 0.044842440287272134
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 1.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.07766666666666666,
+   "NDCG@20": 0.03783066113789876
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 1.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.04066666666666666,
+   "NDCG@20": 0.01982977040608724
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 2.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.017666666666666667,
+   "NDCG@20": 0.008798030535380046
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 2.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.004833333333333334,
+   "NDCG@20": 0.002808023969332377
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 3.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0015,
+   "NDCG@20": 0.000846450020869573
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 3.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0005,
+   "NDCG@20": 0.00018875769029061
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 4.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0006666666666666666,
+   "NDCG@20": 0.0001700619583328565
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 5.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0006666666666666666,
+   "NDCG@20": 0.00016434655835231146
+  },
+  {
+   "solver": "euler",
+   "K_s": 1,
+   "T_s": 6.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0006666666666666666,
+   "NDCG@20": 0.0002902381444970767
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 0.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.09616666666666666,
+   "NDCG@20": 0.044976145426432294
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 1.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.09333333333333334,
+   "NDCG@20": 0.044479146321614586
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 1.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.09033333333333333,
+   "NDCG@20": 0.04411120859781901
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 2.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.09016666666666667,
+   "NDCG@20": 0.04401931508382161
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 2.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.0945,
+   "NDCG@20": 0.045794565836588544
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 3.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.104,
+   "NDCG@20": 0.048895275115966794
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 3.5,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.105,
+   "NDCG@20": 0.048703187306722004
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 4.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.10516666666666667,
+   "NDCG@20": 0.04572763824462891
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 5.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.09666666666666666,
+   "NDCG@20": 0.04098356755574544
+  },
+  {
+   "solver": "rk4",
+   "K_s": 1,
+   "T_s": 6.0,
+   "beta": 0.0,
+   "final_sharpening": true,
+   "t_point": false,
+   "HR@20": 0.09583333333333334,
+   "NDCG@20": 0.04054381434122721
+  }
+ ]
+}
