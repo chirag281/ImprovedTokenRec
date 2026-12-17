@@ -1,5 +1,7 @@
 import os
+import random
 import time
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -90,7 +92,7 @@ def vqvae(model, model_name, device, co_emb, n_embedding, kmean_epoch=50, m_book
 
 
 def softmax_loss(predicts, item_emb, target_id, input_item_id, tau, known=None, mask_known=False,
-                 teacher=None, kd_weight=0.0, kd_tau=1.0):
+                 teacher=None, kd_weight=0.0, kd_tau=1.0, kd_w=None):
     """Cross-entropy over all items with cosine logits.
     Left out of the softmax as positives: the sample's input items, or with mask_known every item in the user's
     training history (known), the target excepted. With a teacher, a KL term also pulls the student's
@@ -114,7 +116,10 @@ def softmax_loss(predicts, item_emb, target_id, input_item_id, tau, known=None, 
         # -1e4 rather than -inf keeps the masked terms at exactly 0 instead of nan
         log_t = F.log_softmax((teacher.float() / kd_tau).masked_fill(known, -1e4), dim=-1)
         log_s = F.log_softmax(logits.masked_fill(known, -1e4), dim=-1)
-        loss = loss + kd_weight * (log_t.exp() * (log_t - log_s)).sum(-1).mean()
+        kl = (log_t.exp() * (log_t - log_s)).sum(-1)
+        if kd_w is not None:  # per-user trust in the teacher (mean 1 over users)
+            kl = kl * kd_w
+        loss = loss + kd_weight * kl.mean()
     return loss
 
 
@@ -133,13 +138,19 @@ def backbone(data_name, train_rec_loader, valid_rec_loader, user_emb, item_emb, 
             for line in f:
                 ids = [int(x) for x in line.split()]
                 if ids:
-                    known_idx[ids[0]] = torch.tensor(ids[1:], dtype=torch.long)
+                    # with --holdout_last the last train item (the validation target) is an ordinary unseen item
+                    known_idx[ids[0]] = torch.tensor(ids[1:-1] if args.holdout_last else ids[1:], dtype=torch.long)
     if args.kd_weight > 0:
         teacher_file = torch.load(args.kd_teacher, map_location='cpu')
         teacher = teacher_file['z']  # fp16 [n_users, n_items] z-scores over each user's non-interacted items
         assert teacher.shape == (len(known_idx), n_items), 'teacher shape does not match the data'
         kd_tau = args.kd_tau if args.kd_tau > 0 else teacher_file['tau']
         print('distillation: teacher =', teacher_file.get('teacher'), 'kd_tau =', kd_tau, 'kd_weight =', args.kd_weight)
+    trust = None
+    if args.kd_trust:
+        trust = torch.load(args.kd_trust, map_location='cpu')['w'].float()
+        assert teacher is not None and trust.shape == (len(known_idx),), 'trust file does not match the data'
+        print('distillation trust:', args.kd_trust, 'mean = %.3f min = %.3f max = %.3f' % (trust.mean(), trust.min(), trust.max()))
     # read checkpoints
     if args.train_from_checkpoint is True:
         linear_projection = model.projection(input_dim=512, output_dim=item_emb.shape[1], target_length=args.target_length)
@@ -173,7 +184,23 @@ def backbone(data_name, train_rec_loader, valid_rec_loader, user_emb, item_emb, 
     global_metric = 0
     loss_list = []
     metric_list = []
-    for epoch in range(max_epoch):
+    start_epoch = 0
+    resume_path = ckpt_dir + '/resume.pt'
+    if args.resume and os.path.exists(resume_path):
+        r = torch.load(resume_path, map_location='cpu')
+        t5.load_state_dict(r['t5'])
+        linear_projection.load_state_dict(r['proj'])
+        optimizer.load_state_dict(r['opt'])  # moves the optimizer state to the parameters' device
+        global_metric, loss_list = r['global_metric'], r['loss_list']
+        metric_list = [m.to(device) for m in r['metric_list']]
+        random.setstate(r['py_rng'])
+        np.random.set_state(r['np_rng'])
+        torch.set_rng_state(r['torch_rng'])
+        if torch.cuda.is_available():
+            torch.cuda.set_rng_state(r['cuda_rng'])
+        start_epoch = r['epoch'] + 1
+        print('resuming from', resume_path, 'at epoch', start_epoch, flush=True)
+    for epoch in range(start_epoch, max_epoch):
         t5.train()
         linear_projection.train()
         loss_record = 0
@@ -185,7 +212,9 @@ def backbone(data_name, train_rec_loader, valid_rec_loader, user_emb, item_emb, 
             # train
             user_id, train_target_id, valid_target_id, user_cb_id, train_item_cb_id, train_target_cb_id, valid_item_cb_id, valid_target_cb_id, train_item_id = sample  # tuple text sequence [batch]
             train_batch = len(train_item_cb_id)
-            input_sentences = utils.prompt(user_cb_id, train_item_cb_id)
+            input_sentences = utils.prompt(utils.user_words(user_cb_id, args.no_user), train_item_cb_id)
+            if epoch == start_epoch and i == 0:
+                print('example prompt:', input_sentences[0][:300], flush=True)
             if len(input_sentences) == 0:  # if the list is empty, skip the batch
                 continue
             targets = utils.get_target_emb(item_emb, train_target_id)
@@ -211,7 +240,8 @@ def backbone(data_name, train_rec_loader, valid_rec_loader, user_emb, item_emb, 
                 loss = softmax_loss(predicts, item_emb, train_target_id.to(device), train_item_id, args.tau,
                                     known=known, mask_known=args.mask_known,
                                     teacher=teacher[user_id].to(device) if teacher is not None else None,
-                                    kd_weight=args.kd_weight, kd_tau=kd_tau)
+                                    kd_weight=args.kd_weight, kd_tau=kd_tau,
+                                    kd_w=trust[user_id].to(device) if trust is not None else None)
             else:
                 # negative sampling, 1:1
                 current_batch = predicts.shape[0]
@@ -249,7 +279,7 @@ def backbone(data_name, train_rec_loader, valid_rec_loader, user_emb, item_emb, 
             linear_projection.eval()
             for i, sample in enumerate(tqdm(valid_rec_loader)):
                 user_id, item_id, target_id, user_cb_id, item_cb_id, target_cb_id = sample
-                input_sentences = utils.prompt(user_cb_id, item_cb_id)
+                input_sentences = utils.prompt(utils.user_words(user_cb_id, args.no_user), item_cb_id)
                 targets = utils.get_target_emb(item_emb, target_id)
                 input_encoding = tokenizer(input_sentences, return_tensors='pt', max_length=args.source_length, padding=src_pad, truncation=True)
                 input_ids, attention_mask = input_encoding.input_ids, input_encoding.attention_mask
@@ -293,6 +323,16 @@ def backbone(data_name, train_rec_loader, valid_rec_loader, user_emb, item_emb, 
             metric_save.to_csv(res_dir + '/valid_metric_record.csv', index=False)
             loss_output = pd.DataFrame(loss_list, columns=['loss'])
             loss_output.to_csv(res_dir + '/train_loss_record.csv', index=False)
+
+        if args.resume:  # written to a temp file first, so a kill mid-save keeps the previous resume point
+            os.makedirs(ckpt_dir, exist_ok=True)
+            torch.save({'epoch': epoch, 't5': t5.state_dict(), 'proj': linear_projection.state_dict(),
+                        'opt': optimizer.state_dict(), 'global_metric': global_metric, 'loss_list': loss_list,
+                        'metric_list': [m.cpu() for m in metric_list], 'py_rng': random.getstate(),
+                        'np_rng': np.random.get_state(), 'torch_rng': torch.get_rng_state(),
+                        'cuda_rng': torch.cuda.get_rng_state() if torch.cuda.is_available() else None},
+                       resume_path + '.tmp')
+            os.replace(resume_path + '.tmp', resume_path)
 
     if args.save_last:  # keep the final epoch, whatever the validation says
         print('Saving the final-epoch checkpoint ...')

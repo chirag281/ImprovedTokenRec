@@ -4,6 +4,8 @@
 
 Prepared for Chirag, 1 December 2026.
 
+> **Note, 17 December 2026:** this report covers the work up to 1 December, that is, changes 1 to 5. Order-aware training (change 6) and the final results came later; they are in the [README](../README.md).
+
 **How to read this.** Section 1 is the short version. Sections 2 and 3 explain the background and the original method from zero. Section 4 explains each change we made, Section 7 has every result, and Section 8 explains why the results look the way they do. Problems we found in the paper and its code are collected separately in Section 10.
 
 **Where the numbers come from.** Every number comes from the logs and result files on the GPU server (Section 11 lists them). "Significant" always means a paired bootstrap 95% interval that excludes zero (Section 2.5). An asterisk (*) marks a significant difference. Scores are written as HR@20 / NDCG@20 unless a table says otherwise.

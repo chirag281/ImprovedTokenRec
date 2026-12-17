@@ -47,9 +47,10 @@ def mask_rows(lists, ub, n_items):
     return m
 
 
-def lgn_embeddings(data):
-    """LightGCN vectors after 3 layers of propagation (experiments/make_cf_embeddings.py)."""
-    ck = torch.load(f'{ROOT}/src/lgnprop/lgnprop-{data}-64.pth.tar', map_location='cpu')
+def lgn_embeddings(data, name='lgnprop'):
+    """LightGCN vectors after 3 layers of propagation: lgnprop = the shipped weights propagated
+    (experiments/make_cf_embeddings.py); lgnho = trained without each user's last train item (train_lgn.py)."""
+    ck = torch.load(f'{ROOT}/src/{name}/{name}-{data}-64.pth.tar', map_location='cpu')
     return ck['embedding_user.weight'].float(), ck['embedding_item.weight'].float()
 
 

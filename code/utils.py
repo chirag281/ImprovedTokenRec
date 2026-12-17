@@ -203,6 +203,11 @@ def train_prompt(user, items):
 
 	return prompts[idx]
 
+def user_words(user_cb_id, no_user=False):
+    '''The user slot of the prompts: the user's code-words, or the plain word "user" with --no_user.'''
+    return ['user'] * len(user_cb_id) if no_user else user_cb_id
+
+
 def unseen_prompt(user, items):
 	prompt = f"Based on the {user}'s historical engagement with the {items}, what would the user likely be interested in?"
 	return prompt
@@ -403,6 +408,22 @@ def data_augment(id_list, codebook_id_list, shred=2, item_limit=20):
 	output_samples = samples
 	output_codebook_samples = codebook_samples
 	return output_samples, output_codebook_samples
+
+
+def data_recent(id_list, codebook_id_list, shred=2, item_limit=50):
+	'''data_augment over every position: sample k holds the item_limit + 1 items ending at item k, so each target keeps
+	its most recent history. For k <= item_limit the samples are exactly data_augment's.'''
+	samples, codebook_samples = [], []
+	for n in range(len(id_list)):
+		ids = id_list[n].strip('\n').split(" ")
+		user, items = ids[0], ids[1:]
+		user_cb = codebook_id_list['user_cb_id'][n]
+		cb = codebook_id_list['item_cb_id'][n].strip('\n').split(" ")
+		for k in range(shred + 1, len(items)):
+			s = max(0, k - item_limit)
+			samples.append(" ".join([user] + items[s:k + 1]))
+			codebook_samples.append(" ".join([user_cb] + cb[s:k + 1]))
+	return samples, codebook_samples
 
 
 def data_construction(id_list, codebook_id_list, item_limit=100):

@@ -86,6 +86,16 @@ def parse_args():
                         help="weight of the distillation term (0 = off)")
     parser.add_argument('--kd_tau', type=float, default=0.0,
                         help="teacher softmax temperature (0 = the value stored in the teacher file)")
+    parser.add_argument('--kd_trust', type=str, default='',
+                        help="per-user teacher weights from experiments/make_trust.py, multiplied into the distillation term")
+    parser.add_argument('--resume', action='store_true', default=False,
+                        help="save a resume point after every epoch and continue from it when the run is restarted")
+    parser.add_argument('--no_user', action='store_true', default=False,
+                        help="leave the user code-words out of every prompt (they come from LightGCN user vectors fitted on every training item)")
+    parser.add_argument('--holdout_last', action='store_true', default=False,
+                        help="treat each user's last train item as unseen in training (not masked), for a clean validation; use with --cf_model lgnho and a -ho teacher")
+    parser.add_argument('--recent', action='store_true', default=False,
+                        help="train on every position with its most recent item_limit items, and prompt the holdout and clean tests with the most recent item_limit items; add --no_shuffle to keep their real order")
     parser.add_argument('--save_last', action='store_true', default=False,
                         help="save the final epoch's checkpoint whatever the validation says")
     parser.add_argument('--grad_ckpt', action='store_true', default=False,

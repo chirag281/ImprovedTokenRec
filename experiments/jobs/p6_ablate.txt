@@ -1,0 +1,2 @@
+beauty_vectors_only --dataset Beauty --n_token 512 --cf_model lgnprop --fast --valid_mode holdout --valid_every 10 --save_last --eval_clean --epochs 100 --batch 128 --grad_ckpt --gpu_mem_gib 6 --resume --run_name _vectors_only
+clothing_vectors_only --dataset Clothing --n_token 512 --cf_model lgnprop --fast --valid_mode holdout --valid_every 10 --save_last --eval_clean --epochs 100 --batch 128 --grad_ckpt --gpu_mem_gib 6 --resume --run_name _vectors_only

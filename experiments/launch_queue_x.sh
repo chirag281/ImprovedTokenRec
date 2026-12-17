@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Runs the jobs in a job file one after another. Each job waits for a GPU that has NEED MiB free and does not
 # already run one of our training processes (so two of our runs never share a GPU), then runs with up to
-# 3 attempts. Several of these queues can run at once; a lock stops two of them picking the same GPU.
+# TRIES attempts (default 3). Several of these queues can run at once; a lock stops two of them picking the same GPU.
 # EXCLUDE="2" makes the queue skip GPU 2 (our runs there were killed from outside on 12 Nov 2026).
+# SHARE=1 lets a run start on a GPU that already runs one of ours (only EXCLUDE and NEED apply).
 # usage: tmux new-session -d -s <name> "bash launch_queue.sh <name> <job file> >> ../logs/queue_<name>.log 2>&1"
 # job file: one job per line: <log name> <main.py arguments...>
 P="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"  # the repository root (the folder above experiments/)
@@ -30,7 +31,7 @@ pick_gpu() {  # sets GPU and FREE, and returns while holding the lock on fd 9
     exec 9>"$LOCK"
     flock 9
     local busy
-    busy=" $(our_gpus | tr '\n' ' ') ${EXCLUDE:-} "  # EXCLUDE: GPU indices this queue never uses
+    busy=" $([ -n "${SHARE:-}" ] || our_gpus | tr '\n' ' ') ${EXCLUDE:-} "  # EXCLUDE: GPU indices this queue never uses
     read -r GPU FREE <<< "$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | tr -d ' ' | tr ',' ' ' |
       while read -r i f; do [[ "$busy" == *" $i "* ]] || echo "$i $f"; done | sort -k2 -nr | head -1)"
     if [ -n "$GPU" ] && [ "$FREE" -ge "$NEED" ]; then return; fi
@@ -44,7 +45,7 @@ while read -r LOG ARGS; do
   [ -z "$LOG" ] && continue
   case "$LOG" in \#*) continue ;; esac
   ok=0
-  for attempt in 1 2 3; do
+  for attempt in $(seq 1 "${TRIES:-3}"); do
     pick_gpu
     echo "$(date '+%F %T') [$NAME] starting $LOG, attempt $attempt, on GPU $GPU ($FREE MiB free)"
     CUDA_VISIBLE_DEVICES=$GPU python -u main.py $ARGS < /dev/null > "$P/logs/$LOG.log" 2>&1 9>&- &
@@ -61,6 +62,6 @@ while read -r LOG ARGS; do
     cp "$P/logs/$LOG.log" "$P/logs/$LOG.attempt$attempt.log"
     sleep 300
   done
-  [ "$ok" = 1 ] || echo "$(date '+%F %T') [$NAME] giving up on $LOG after 3 attempts"
+  [ "$ok" = 1 ] || echo "$(date '+%F %T') [$NAME] giving up on $LOG after ${TRIES:-3} attempts"
 done < "$JOBS"
 echo "$(date '+%F %T') [$NAME] queue done"

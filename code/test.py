@@ -42,7 +42,8 @@ def backbone(data_name, test_rec_loaders, user_emb, item_emb, item_num, args, de
         metrics = torch.zeros([4, 2]).to(device)
         for i, data in enumerate(tqdm(test_rec_loader)):
             user_id, item_id, target_id, user_cb_id, item_cb_id, target_cb_id = data
-            input_sentences = utils.prompt(user_cb_id, item_cb_id, is_test=True, is_unseen=args.is_unseen)
+            input_sentences = utils.prompt(utils.user_words(user_cb_id, args.no_user), item_cb_id, is_test=True,
+                                           is_unseen=args.is_unseen)
             # target = utils.get_target_emb(item_emb, target_id)
             if i == 0:
                 print('Input Example =', input_sentences[0])

@@ -7,6 +7,8 @@ standardised again).
 The softmax temperature is fixed without looking at any label: the value at which the teacher's top-50 items
 hold half of its probability mass, averaged over users.
 
+With a third argument 'ho', each user's last train item is left out of the graph and of the interacted items
+(LightGCN: lgnho vectors), for a clean validation: python make_teacher.py Beauty bspm ho -> bspm-ho-Beauty.pt
 Usage: python make_teacher.py LastFM lgn   ->  src/teacher/lgn-LastFM.pt
 """
 import os
@@ -19,6 +21,7 @@ import cfscore  # noqa: E402
 
 DATA = sys.argv[1] if len(sys.argv) > 1 else 'LastFM'
 TEACHER = sys.argv[2] if len(sys.argv) > 2 else 'lgn'
+HO = len(sys.argv) > 3 and sys.argv[3] == 'ho'
 CHUNK = 4096
 # Finer and wider than the grid the LastFM teachers were built with: BSPM on Clothing needed a tau above 2.0
 # to get near the target. LastFM's teacher files are already in use and are left as they are.
@@ -29,9 +32,11 @@ torch.set_num_threads(8)
 parts = TEACHER.split('+')
 assert set(parts) <= {'lgn', 'bspm'}, f'unknown teacher {TEACHER}'
 train = cfscore.read_rows(DATA, 'train.txt')
+if HO:  # the validation target is never part of the teacher
+    train = [r[:-1] for r in train]
 n_users, n_items = len(train), cfscore.count_items(DATA)
 if 'lgn' in parts:
-    U, I = cfscore.lgn_embeddings(DATA)
+    U, I = cfscore.lgn_embeddings(DATA, 'lgnho' if HO else 'lgnprop')
 bspm_c = cfscore.bspm_config(DATA) if 'bspm' in parts else None
 if 'bspm' in parts:
     g = cfscore.Graph(train, n_items)
@@ -61,7 +66,7 @@ for tau in TAUS:
 
 out_dir = f'{cfscore.ROOT}/src/teacher'
 os.makedirs(out_dir, exist_ok=True)
-out = f'{out_dir}/{TEACHER}-{DATA}.pt'
+out = f'{out_dir}/{TEACHER}-ho-{DATA}.pt' if HO else f'{out_dir}/{TEACHER}-{DATA}.pt'
 torch.save({'z': Z, 'tau': best[0], 'teacher': TEACHER, 'data': DATA, 'tau_rule': 'top-50 mass = 0.5',
-            'bspm_config': bspm_c}, out)
+            'bspm_config': bspm_c, 'holdout_last': HO}, out)
 print(f'chosen tau = {best[0]} (top-50 mass {best[1]:.3f}) -> {out}')

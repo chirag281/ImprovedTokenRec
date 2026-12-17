@@ -1,0 +1,1 @@
+ml1m_maskknown_recent --dataset ML1M --n_token 256 --cf_model lgnprop --loss softmax --tau 0.1 --mask_known --fast --valid_mode holdout --valid_every 10 --save_last --eval_clean --epochs 26 --batch 128 --grad_ckpt --gpu_mem_gib 6 --resume --recent --no_shuffle --run_name _maskknown_recent

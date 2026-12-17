@@ -1,0 +1,1 @@
+ml1m_kd_trust --dataset ML1M --n_token 256 --cf_model lgnprop --loss softmax --tau 0.1 --mask_known --kd_teacher ../src/teacher/bspm-ML1M.pt --kd_weight 1.0 --kd_trust ../src/teacher/trust-bspm-ML1M.pt --fast --valid_mode holdout --valid_every 10 --save_last --eval_clean --epochs 100 --batch 128 --grad_ckpt --gpu_mem_gib 6 --resume --run_name _kd_trust

@@ -182,9 +182,10 @@ class LLM4RecTrainDataset(Dataset):
 
 
 class HeldOutDataset(Dataset):
-    """Target = the row's last item, mask = every earlier item, prompt = the first item_limit earlier items.
-    On test.txt rows this is the clean test; on train.txt rows it is a held-out validation set."""
-    def __init__(self, data, codebook_data, item_limit=50, no_shuffle=True):
+    """Target = the row's last item, mask = every earlier item, prompt = the first item_limit earlier items
+    (with recent=True, the last item_limit). On test.txt rows this is the clean test; on train.txt rows it is a
+    held-out validation set."""
+    def __init__(self, data, codebook_data, item_limit=50, no_shuffle=True, recent=False):
         super().__init__()
         self.no_shuffle = no_shuffle
         self.samples = []
@@ -195,7 +196,8 @@ class HeldOutDataset(Dataset):
             if len(ids) < 3:  # needs at least one history item and a target
                 continue
             self.samples.append((int(ids[0]), " ".join(ids[1:-1]), int(ids[-1]),
-                                 codebook_data['user_cb_id'][n], cb[:-1][:item_limit], cb[-1]))
+                                 codebook_data['user_cb_id'][n],
+                                 cb[:-1][-item_limit:] if recent else cb[:-1][:item_limit], cb[-1]))
 
     def __len__(self):
         return len(self.samples)

@@ -1,0 +1,144 @@
+~/tokenrec_project/env435/lib/python3.9/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+~/tokenrec_project/env435/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+~/tokenrec_project/env435/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+~/tokenrec_project/experiments/compare_runs.py:84: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(f'{cfscore.ROOT}/src/{cf}/{cf}-{DATA}-64.pth.tar', map_location='cpu')
+~/tokenrec_project/experiments/compare_runs.py:111: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  proj.load_state_dict(torch.load(f'{ckpt}/projection.pt', map_location='cpu'))
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+~/tokenrec_project/env435/lib/python3.9/site-packages/transformers/modeling_utils.py:484: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(checkpoint_file, map_location=map_location)
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+~/tokenrec_project/experiments/cfscore.py:53: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(f'{ROOT}/src/{name}/{name}-{data}-64.pth.tar', map_location='cpu')
+~/tokenrec_project/experiments/compare_runs.py:150: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ext = torch.load(f'{cfscore.RESULTS}/{name}_{DATA}.pt')
+BSPM setting for LastFM: {'solver': 'rk4', 'K_s': 1, 'T_s': 1.0, 'beta': 0.0, 'final_sharpening': True, 't_point': False}
+
+LastFM clean protocol (1090 users)    HR@10   HR@20   NDCG@10 NDCG@20
+  _authors                 0.0495  0.0771  0.0248  0.0318
+  _kd_recent               0.0844  0.1294  0.0482  0.0596
+  _kd_recent_s2025         0.0862  0.1349  0.0462  0.0583
+  _kd_recent_s2026         0.0872  0.1358  0.0500  0.0621
+  _maskknown_recent        0.0734  0.1229  0.0383  0.0505
+  _maskknown_recent_s2025  0.0789  0.1394  0.0401  0.0553
+  _maskknown_recent_s2026  0.0826  0.1349  0.0426  0.0556
+  LightGCN alone           0.1009  0.1486  0.0532  0.0651
+  BSPM alone               0.0963  0.1422  0.0567  0.0682
+  sasrec                   0.0670  0.1018  0.0373  0.0461
+
+LastFM paper protocol (1090 users)    HR@10   HR@20   NDCG@10 NDCG@20
+  _authors                 0.0624  0.1028  0.0306  0.0409
+  _kd_recent               0.1092  0.1651  0.0602  0.0743
+  _kd_recent_s2025         0.1165  0.1826  0.0597  0.0762
+  _kd_recent_s2026         0.1119  0.1789  0.0630  0.0799
+  _maskknown_recent        0.1037  0.1642  0.0529  0.0678
+  _maskknown_recent_s2025  0.1147  0.1789  0.0560  0.0723
+  _maskknown_recent_s2026  0.1165  0.1780  0.0578  0.0732
+  LightGCN alone           0.1193  0.1752  0.0618  0.0758
+  BSPM alone               0.1284  0.1890  0.0744  0.0896
+  sasrec                   0.1055  0.1440  0.0631  0.0729
+
+clean protocol, paired bootstrap: A minus B, mean [95% interval]; * = interval excludes 0
+  _authors         vs _kd_recent       HR@20 -0.0523 [-0.0716, -0.0321]*  NDCG@20 -0.0278 [-0.0378, -0.0173]*
+  _authors         vs _kd_recent_s2025 HR@20 -0.0578 [-0.0780, -0.0376]*  NDCG@20 -0.0265 [-0.0364, -0.0165]*
+  _authors         vs _kd_recent_s2026 HR@20 -0.0587 [-0.0789, -0.0376]*  NDCG@20 -0.0303 [-0.0407, -0.0197]*
+  _authors         vs _maskknown_recent HR@20 -0.0459 [-0.0642, -0.0275]*  NDCG@20 -0.0187 [-0.0271, -0.0106]*
+  _authors         vs _maskknown_recent_s2025 HR@20 -0.0624 [-0.0817, -0.0431]*  NDCG@20 -0.0235 [-0.0327, -0.0148]*
+  _authors         vs _maskknown_recent_s2026 HR@20 -0.0578 [-0.0780, -0.0367]*  NDCG@20 -0.0239 [-0.0327, -0.0151]*
+  _authors         vs LightGCN alone   HR@20 -0.0716 [-0.0927, -0.0486]*  NDCG@20 -0.0333 [-0.0443, -0.0224]*
+  _authors         vs BSPM alone       HR@20 -0.0651 [-0.0890, -0.0422]*  NDCG@20 -0.0364 [-0.0490, -0.0243]*
+  _authors         vs sasrec           HR@20 -0.0248 [-0.0477, -0.0009]*  NDCG@20 -0.0143 [-0.0264, -0.0026]*
+  _kd_recent       vs _kd_recent_s2025 HR@20 -0.0055 [-0.0211, +0.0092]   NDCG@20 +0.0013 [-0.0046, +0.0070] 
+  _kd_recent       vs _kd_recent_s2026 HR@20 -0.0064 [-0.0211, +0.0083]   NDCG@20 -0.0026 [-0.0089, +0.0031] 
+  _kd_recent       vs _maskknown_recent HR@20 +0.0064 [-0.0092, +0.0220]   NDCG@20 +0.0091 [+0.0017, +0.0160]*
+  _kd_recent       vs _maskknown_recent_s2025 HR@20 -0.0101 [-0.0266, +0.0064]   NDCG@20 +0.0042 [-0.0036, +0.0120] 
+  _kd_recent       vs _maskknown_recent_s2026 HR@20 -0.0055 [-0.0229, +0.0119]   NDCG@20 +0.0039 [-0.0031, +0.0109] 
+  _kd_recent       vs LightGCN alone   HR@20 -0.0193 [-0.0367, -0.0028]*  NDCG@20 -0.0055 [-0.0133, +0.0024] 
+  _kd_recent       vs BSPM alone       HR@20 -0.0128 [-0.0321, +0.0055]   NDCG@20 -0.0087 [-0.0175, -0.0003]*
+  _kd_recent       vs sasrec           HR@20 +0.0275 [+0.0037, +0.0505]*  NDCG@20 +0.0135 [+0.0004, +0.0252]*
+  _kd_recent_s2025 vs _kd_recent_s2026 HR@20 -0.0009 [-0.0156, +0.0138]   NDCG@20 -0.0039 [-0.0104, +0.0023] 
+  _kd_recent_s2025 vs _maskknown_recent HR@20 +0.0119 [-0.0055, +0.0303]   NDCG@20 +0.0078 [-0.0007, +0.0157] 
+  _kd_recent_s2025 vs _maskknown_recent_s2025 HR@20 -0.0046 [-0.0211, +0.0128]   NDCG@20 +0.0029 [-0.0049, +0.0105] 
+  _kd_recent_s2025 vs _maskknown_recent_s2026 HR@20 +0.0000 [-0.0165, +0.0174]   NDCG@20 +0.0026 [-0.0040, +0.0092] 
+  _kd_recent_s2025 vs LightGCN alone   HR@20 -0.0138 [-0.0321, +0.0055]   NDCG@20 -0.0068 [-0.0145, +0.0005] 
+  _kd_recent_s2025 vs BSPM alone       HR@20 -0.0073 [-0.0257, +0.0119]   NDCG@20 -0.0100 [-0.0185, -0.0019]*
+  _kd_recent_s2025 vs sasrec           HR@20 +0.0330 [+0.0110, +0.0550]*  NDCG@20 +0.0122 [-0.0003, +0.0246] 
+  _kd_recent_s2026 vs _maskknown_recent HR@20 +0.0128 [-0.0037, +0.0294]   NDCG@20 +0.0116 [+0.0037, +0.0197]*
+  _kd_recent_s2026 vs _maskknown_recent_s2025 HR@20 -0.0037 [-0.0211, +0.0138]   NDCG@20 +0.0068 [-0.0017, +0.0153] 
+  _kd_recent_s2026 vs _maskknown_recent_s2026 HR@20 +0.0009 [-0.0138, +0.0156]   NDCG@20 +0.0065 [-0.0000, +0.0129] 
+  _kd_recent_s2026 vs LightGCN alone   HR@20 -0.0128 [-0.0294, +0.0037]   NDCG@20 -0.0030 [-0.0114, +0.0053] 
+  _kd_recent_s2026 vs BSPM alone       HR@20 -0.0064 [-0.0239, +0.0110]   NDCG@20 -0.0061 [-0.0145, +0.0022] 
+  _kd_recent_s2026 vs sasrec           HR@20 +0.0339 [+0.0110, +0.0560]*  NDCG@20 +0.0161 [+0.0033, +0.0285]*
+  _maskknown_recent vs _maskknown_recent_s2025 HR@20 -0.0165 [-0.0330, +0.0000]   NDCG@20 -0.0048 [-0.0115, +0.0024] 
+  _maskknown_recent vs _maskknown_recent_s2026 HR@20 -0.0119 [-0.0284, +0.0037]   NDCG@20 -0.0051 [-0.0123, +0.0021] 
+  _maskknown_recent vs LightGCN alone   HR@20 -0.0257 [-0.0459, -0.0046]*  NDCG@20 -0.0146 [-0.0237, -0.0051]*
+  _maskknown_recent vs BSPM alone       HR@20 -0.0193 [-0.0394, +0.0009]   NDCG@20 -0.0177 [-0.0287, -0.0070]*
+  _maskknown_recent vs sasrec           HR@20 +0.0211 [-0.0009, +0.0431]   NDCG@20 +0.0044 [-0.0071, +0.0161] 
+  _maskknown_recent_s2025 vs _maskknown_recent_s2026 HR@20 +0.0046 [-0.0119, +0.0211]   NDCG@20 -0.0003 [-0.0073, +0.0069] 
+  _maskknown_recent_s2025 vs LightGCN alone   HR@20 -0.0092 [-0.0294, +0.0110]   NDCG@20 -0.0097 [-0.0192, -0.0002]*
+  _maskknown_recent_s2025 vs BSPM alone       HR@20 -0.0028 [-0.0229, +0.0183]   NDCG@20 -0.0129 [-0.0237, -0.0023]*
+  _maskknown_recent_s2025 vs sasrec           HR@20 +0.0376 [+0.0147, +0.0606]*  NDCG@20 +0.0093 [-0.0021, +0.0206] 
+  _maskknown_recent_s2026 vs LightGCN alone   HR@20 -0.0138 [-0.0339, +0.0064]   NDCG@20 -0.0094 [-0.0179, -0.0007]*
+  _maskknown_recent_s2026 vs BSPM alone       HR@20 -0.0073 [-0.0275, +0.0128]   NDCG@20 -0.0126 [-0.0226, -0.0028]*
+  _maskknown_recent_s2026 vs sasrec           HR@20 +0.0330 [+0.0101, +0.0569]*  NDCG@20 +0.0096 [-0.0023, +0.0214] 
+  LightGCN alone   vs BSPM alone       HR@20 +0.0064 [-0.0110, +0.0248]   NDCG@20 -0.0032 [-0.0117, +0.0055] 
+  LightGCN alone   vs sasrec           HR@20 +0.0468 [+0.0239, +0.0706]*  NDCG@20 +0.0190 [+0.0068, +0.0309]*
+  BSPM alone       vs sasrec           HR@20 +0.0404 [+0.0174, +0.0633]*  NDCG@20 +0.0222 [+0.0090, +0.0352]*
+
+paper protocol, paired bootstrap: A minus B, mean [95% interval]; * = interval excludes 0
+  _authors         vs _kd_recent       HR@20 -0.0624 [-0.0844, -0.0394]*  NDCG@20 -0.0334 [-0.0444, -0.0221]*
+  _authors         vs _kd_recent_s2025 HR@20 -0.0798 [-0.1037, -0.0569]*  NDCG@20 -0.0353 [-0.0466, -0.0246]*
+  _authors         vs _kd_recent_s2026 HR@20 -0.0761 [-0.1000, -0.0532]*  NDCG@20 -0.0390 [-0.0514, -0.0273]*
+  _authors         vs _maskknown_recent HR@20 -0.0615 [-0.0826, -0.0413]*  NDCG@20 -0.0269 [-0.0367, -0.0174]*
+  _authors         vs _maskknown_recent_s2025 HR@20 -0.0761 [-0.0982, -0.0541]*  NDCG@20 -0.0314 [-0.0415, -0.0219]*
+  _authors         vs _maskknown_recent_s2026 HR@20 -0.0752 [-0.0982, -0.0523]*  NDCG@20 -0.0324 [-0.0429, -0.0224]*
+  _authors         vs LightGCN alone   HR@20 -0.0725 [-0.0972, -0.0477]*  NDCG@20 -0.0350 [-0.0469, -0.0234]*
+  _authors         vs BSPM alone       HR@20 -0.0862 [-0.1128, -0.0615]*  NDCG@20 -0.0487 [-0.0626, -0.0350]*
+  _authors         vs sasrec           HR@20 -0.0413 [-0.0661, -0.0174]*  NDCG@20 -0.0320 [-0.0457, -0.0186]*
+  _kd_recent       vs _kd_recent_s2025 HR@20 -0.0174 [-0.0339, -0.0018]*  NDCG@20 -0.0018 [-0.0081, +0.0043] 
+  _kd_recent       vs _kd_recent_s2026 HR@20 -0.0138 [-0.0303, +0.0028]   NDCG@20 -0.0056 [-0.0128, +0.0011] 
+  _kd_recent       vs _maskknown_recent HR@20 +0.0009 [-0.0156, +0.0174]   NDCG@20 +0.0065 [-0.0018, +0.0143] 
+  _kd_recent       vs _maskknown_recent_s2025 HR@20 -0.0138 [-0.0303, +0.0037]   NDCG@20 +0.0020 [-0.0067, +0.0101] 
+  _kd_recent       vs _maskknown_recent_s2026 HR@20 -0.0128 [-0.0303, +0.0046]   NDCG@20 +0.0011 [-0.0070, +0.0090] 
+  _kd_recent       vs LightGCN alone   HR@20 -0.0101 [-0.0294, +0.0092]   NDCG@20 -0.0015 [-0.0102, +0.0072] 
+  _kd_recent       vs BSPM alone       HR@20 -0.0239 [-0.0450, -0.0037]*  NDCG@20 -0.0152 [-0.0257, -0.0057]*
+  _kd_recent       vs sasrec           HR@20 +0.0211 [-0.0037, +0.0459]   NDCG@20 +0.0015 [-0.0125, +0.0160] 
+  _kd_recent_s2025 vs _kd_recent_s2026 HR@20 +0.0037 [-0.0110, +0.0193]   NDCG@20 -0.0038 [-0.0110, +0.0032] 
+  _kd_recent_s2025 vs _maskknown_recent HR@20 +0.0183 [+0.0000, +0.0358]   NDCG@20 +0.0084 [-0.0002, +0.0165] 
+  _kd_recent_s2025 vs _maskknown_recent_s2025 HR@20 +0.0037 [-0.0128, +0.0220]   NDCG@20 +0.0038 [-0.0041, +0.0117] 
+  _kd_recent_s2025 vs _maskknown_recent_s2026 HR@20 +0.0046 [-0.0119, +0.0220]   NDCG@20 +0.0029 [-0.0046, +0.0102] 
+  _kd_recent_s2025 vs LightGCN alone   HR@20 +0.0073 [-0.0128, +0.0284]   NDCG@20 +0.0003 [-0.0083, +0.0086] 
+  _kd_recent_s2025 vs BSPM alone       HR@20 -0.0064 [-0.0257, +0.0138]   NDCG@20 -0.0134 [-0.0230, -0.0037]*
+  _kd_recent_s2025 vs sasrec           HR@20 +0.0385 [+0.0147, +0.0642]*  NDCG@20 +0.0033 [-0.0101, +0.0176] 
+  _kd_recent_s2026 vs _maskknown_recent HR@20 +0.0147 [-0.0028, +0.0321]   NDCG@20 +0.0121 [+0.0035, +0.0206]*
+  _kd_recent_s2026 vs _maskknown_recent_s2025 HR@20 +0.0000 [-0.0183, +0.0183]   NDCG@20 +0.0076 [-0.0013, +0.0163] 
+  _kd_recent_s2026 vs _maskknown_recent_s2026 HR@20 +0.0009 [-0.0138, +0.0174]   NDCG@20 +0.0067 [-0.0004, +0.0141] 
+  _kd_recent_s2026 vs LightGCN alone   HR@20 +0.0037 [-0.0147, +0.0239]   NDCG@20 +0.0041 [-0.0048, +0.0136] 
+  _kd_recent_s2026 vs BSPM alone       HR@20 -0.0101 [-0.0303, +0.0101]   NDCG@20 -0.0097 [-0.0198, +0.0004] 
+  _kd_recent_s2026 vs sasrec           HR@20 +0.0349 [+0.0101, +0.0596]*  NDCG@20 +0.0071 [-0.0073, +0.0221] 
+  _maskknown_recent vs _maskknown_recent_s2025 HR@20 -0.0147 [-0.0312, +0.0028]   NDCG@20 -0.0045 [-0.0121, +0.0031] 
+  _maskknown_recent vs _maskknown_recent_s2026 HR@20 -0.0138 [-0.0294, +0.0019]   NDCG@20 -0.0054 [-0.0131, +0.0020] 
+  _maskknown_recent vs LightGCN alone   HR@20 -0.0110 [-0.0321, +0.0119]   NDCG@20 -0.0080 [-0.0182, +0.0031] 
+  _maskknown_recent vs BSPM alone       HR@20 -0.0248 [-0.0477, -0.0018]*  NDCG@20 -0.0218 [-0.0336, -0.0106]*
+  _maskknown_recent vs sasrec           HR@20 +0.0202 [-0.0028, +0.0450]   NDCG@20 -0.0051 [-0.0181, +0.0083] 
+  _maskknown_recent_s2025 vs _maskknown_recent_s2026 HR@20 +0.0009 [-0.0165, +0.0174]   NDCG@20 -0.0009 [-0.0084, +0.0065] 
+  _maskknown_recent_s2025 vs LightGCN alone   HR@20 +0.0037 [-0.0183, +0.0257]   NDCG@20 -0.0035 [-0.0134, +0.0069] 
+  _maskknown_recent_s2025 vs BSPM alone       HR@20 -0.0101 [-0.0330, +0.0128]   NDCG@20 -0.0172 [-0.0289, -0.0056]*
+  _maskknown_recent_s2025 vs sasrec           HR@20 +0.0349 [+0.0110, +0.0596]*  NDCG@20 -0.0005 [-0.0135, +0.0128] 
+  _maskknown_recent_s2026 vs LightGCN alone   HR@20 +0.0028 [-0.0183, +0.0248]   NDCG@20 -0.0026 [-0.0125, +0.0073] 
+  _maskknown_recent_s2026 vs BSPM alone       HR@20 -0.0110 [-0.0330, +0.0110]   NDCG@20 -0.0163 [-0.0277, -0.0049]*
+  _maskknown_recent_s2026 vs sasrec           HR@20 +0.0339 [+0.0101, +0.0596]*  NDCG@20 +0.0004 [-0.0131, +0.0146] 
+  LightGCN alone   vs BSPM alone       HR@20 -0.0138 [-0.0339, +0.0064]   NDCG@20 -0.0137 [-0.0235, -0.0042]*
+  LightGCN alone   vs sasrec           HR@20 +0.0312 [+0.0055, +0.0578]*  NDCG@20 +0.0030 [-0.0109, +0.0173] 
+  BSPM alone       vs sasrec           HR@20 +0.0450 [+0.0202, +0.0697]*  NDCG@20 +0.0167 [+0.0026, +0.0313]*
+
+saved ~/tokenrec_project/experiments/results/compare_LastFM_authors_kd_recent_kd_recent_s2025_kd_recent_s2026_maskknown_recent_maskknown_recent_s2025_maskknown_recent_s2026_sasrec_cap100.json  (cuda, 55s)
